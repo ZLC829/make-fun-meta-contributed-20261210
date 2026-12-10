@@ -20,6 +20,9 @@ for (const url of parsed.bounties) {
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, "BOUNTY.json"), manifest);
-for (const url of parsed.bounties) console.log(`contribution source: ${url}`);
+parsed.bounties.forEach((url, i) => {
+  console.log(`contribution source ${i + 1}/${parsed.bounties.length}: ${url}`);
+});
 console.log(`named ${parsed.bounties.length} bounties for the contributed count`);
 console.log("each bounty counts once it has at least three counted entrants");
+console.log("the score is entry fees paid, less prizes awarded, floored at zero");
